@@ -1,0 +1,65 @@
+{
+    // 使用 IntelliSense 了解相关属性。
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    //
+    // 本文件是 JSONC：允许 // 注释。路径一律用正斜杠 /，
+    // 反斜杠在 JSON 字符串里是转义符，写成 E:\pydev 会解析失败。
+
+    "version": "0.2.0", // 配置格式版本号，固定值
+
+    "configurations": [
+        {
+            // 下拉菜单里显示的名字，只影响可读性
+            "name": "MiTCP: predict",
+
+            // 用哪个调试器实现。Python 一律 debugpy（旧值 "python" 已废弃）
+            "type": "debugpy",
+
+            // launch = VS Code 自己起一个新进程，从头开始调
+            // attach = 接上已经在跑的进程，需额外写 connect / port
+            "request": "launch",
+
+            // 决定 import 到哪一套 site-packages，即 chemprop/torch 装在哪个环境
+            // 不写则跟随右下角状态栏选中的解释器，会被无意切走，所以钉死
+            "python": "E:/pydev/envs/MiTCP/python.exe",
+
+            // 入口脚本。用绝对路径而不用 ${workspaceFolder}，
+            // 因为不确定 VS Code 打开的是 MiTCP 还是上层 GNN；写死结果确定
+            "program": "E:/CUMT/GNN/intensive_reading/bioinformatics/MiTCP/MiTCP-main/predict.py",
+
+            // 进程工作目录 = 脚本内所有相对路径的解析基准。
+            // predict.py 里的 model.pt、mol_SMILES.csv 都是相对路径，
+            // cwd 差一层就死在 utils.py 的 load_args：FileNotFoundError: 'model.pt'
+            // 注意它与 python 互相独立：python 管"能不能 import 到包"，cwd 管"能不能打开文件"
+            "cwd": "E:/CUMT/GNN/intensive_reading/bioinformatics/MiTCP/MiTCP-main",
+
+            // integratedTerminal = 在集成终端里跑，tqdm 进度条和 input() 表现正常
+            // internalConsole（不写时的默认）= 调试控制台，进度条会刷成一整行乱码
+            "console": "integratedTerminal",
+
+            // false = F11 能单步进 chemprop / torch 的库源码内部，看共表达图怎么建时要靠它
+            // true  = 只在项目自己的 .py 里停，避免被卷进框架底层
+            "justMyCode": false
+
+            // 本项目不需要 args / env：命令行参数硬编码在 predict.py:11-16，
+            // CUDA_VISIBLE_DEVICES 由 train_MiTCP.py 在代码里自己设。
+            // 将来调带参数的脚本时按此形式加，并给上一行补逗号：
+            // "args": ["--data_path", "ctp_phase1+2.csv", "--epochs", "5"],
+            // "env": { "CUDA_VISIBLE_DEVICES": "0" }
+        },
+        {
+            // 同上，只把入口换成"当前活动编辑器里的文件"，
+            // 便于对 make_predictions.py、model.py 等任意文件直接 F5。
+            // 代价：焦点停在 csv / pdf 上时 F5 会报无法调试非 .py 文件
+            "name": "MiTCP: 当前文件",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "E:/pydev/envs/MiTCP/python.exe",
+            "program": "${file}",
+            "cwd": "E:/CUMT/GNN/intensive_reading/bioinformatics/MiTCP/MiTCP-main",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        }
+    ]
+}
