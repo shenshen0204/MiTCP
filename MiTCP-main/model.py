@@ -10,6 +10,7 @@ import torch.nn.functional as F
 from torch_geometric.nn import GATConv, GCNConv
 
 from chemprop.models.mpn import MPN
+from gin_encoder import GINMolEncoder
 from chemprop.args import TrainArgs
 from chemprop.features import BatchMolGraph
 from chemprop.nn_utils import get_activation_function, initialize_weights
@@ -112,7 +113,10 @@ class MoleculeModel(nn.Module):
 
         :param args: A :class:`~chemprop.args.TrainArgs` object containing model arguments.
         """
-        self.encoder = MPN(args)
+        # 版本0 基线：chemprop D-MPNN
+        # self.encoder = MPN(args)
+        # 版本1 实验：GIN 风格分子编码器（gin_encoder.py），输出同样是 [B, hidden_size]
+        self.encoder = GINMolEncoder(args)
 
         if args.checkpoint_frzn is not None:
             if args.freeze_first_only:  # Freeze only the first encoder
