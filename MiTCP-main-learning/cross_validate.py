@@ -98,6 +98,10 @@ def cross_validate(
 
     # Get data
     # 这里着重看一下
+
+    # 这里读了ctp_phase1+2.csv，并创建了数据
+    # Q:data的结构是什么呢？待验证。
+    # A:已验证 MoleculeDataset[List[MoleculeDatapoint]]
     debug("Loading data")
     data = get_data(
         path=args.data_path,
